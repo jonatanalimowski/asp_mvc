@@ -1,0 +1,46 @@
+﻿@model List<Product>
+@{
+    ViewData["Title"] = "Produkty";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h2 mb-0">Produkty</h1>
+    <a asp-action="Create" class="btn btn-primary">+ Dodaj produkt</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">Brak produktów w sklepie.</div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+        @foreach (var p in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge text-bg-secondary align-self-start mb-2">@p.Category</span>
+                        <h2 class="h5 card-title">@p.Name</h2>
+                        <p class="card-text text-muted small flex-grow-1">@p.Description</p>
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fs-5 fw-semibold">@p.Price.ToString("C")</span>
+                            @if (p.Stock > 0)
+                            {
+                                <span class="small text-success">Dostępne: @p.Stock szt.</span>
+                            }
+                            else
+                            {
+                                <span class="small text-danger">Brak w magazynie</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent border-top-0 pb-3">
+                        <a asp-action="Details" asp-route-id="@p.Id" class="btn btn-outline-primary w-100">Szczegóły</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

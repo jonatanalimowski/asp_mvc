@@ -16,11 +16,11 @@ public class Product
     [Display(Name = "Opis")]
     public string Description { get; set; } = string.Empty;
 
+
     [Required(ErrorMessage = "Podaj cenę.")]
     [Range(0.01, 100000, ErrorMessage = "Cena musi być z przedziału {1}–{2} zł.")]
-    [DataType(DataType.Currency)]
     [Display(Name = "Cena (zł)")]
-    public decimal Price { get; set; }
+    public decimal Price { get; set; } // currency info here too
 
     [Required(ErrorMessage = "Wybierz kategorię.")]
     [Display(Name = "Kategoria")]

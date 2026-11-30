@@ -1,0 +1,20 @@
+﻿using ASPMVC.Service;
+using Microsoft.AspNetCore.Mvc;
+
+namespace ASPMVC.Controllers
+{
+    public class ProductsController : Controller
+    {
+        private readonly ProductRepository _repo;
+        public ProductsController(ProductRepository repo)
+        {
+            _repo = repo;
+        }
+
+        public IActionResult Index()
+        {
+            var products = _repo.GetAll();
+            return View(products);
+        }
+    }
+}
