@@ -18,6 +18,16 @@ namespace ASPMVC.Controllers
             return View(products);
         }
 
+        public IActionResult Details(int id)
+        {
+            var product = _repo.GetById(id);
+            if (product == null)
+            {
+                return NotFound();
+            }
+            return View(product);
+        }
+
         [HttpGet]
         public IActionResult Create()
         {

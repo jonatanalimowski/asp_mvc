@@ -1,0 +1,52 @@
+@model Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">Produkty</a></li>
+        <li class="breadcrumb-item">@Model.Category</li>
+        <li class="breadcrumb-item active" aria-current="page">@Model.Name</li>
+    </ol>
+</nav>
+
+<div class="card shadow-sm">
+    <div class="card-body p-4">
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <span class="badge text-bg-secondary mb-2">@Model.Category</span>
+                <h1 class="h2">@Model.Name</h1>
+                <h2 class="h6 text-uppercase text-muted mt-4">Opis</h2>
+                <p style="white-space: pre-line">@Model.Description</p>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="border rounded p-4 bg-light">
+                    <div class="fs-2 fw-semibold mb-1">@Model.Price.ToString("0.00") zł</div>
+
+                    @if (Model.Stock > 0)
+                    {
+                        <p class="text-success mb-4">Dostępne: @Model.Stock szt.</p>
+
+                        <form asp-controller="Cart" asp-action="Add" method="post">
+                            <input type="hidden" name="productId" value="@Model.Id" />
+                            <label for="quantity" class="form-label">Ilość</label>
+                            <div class="d-flex gap-2">
+                                <input type="number" id="quantity" name="quantity" value="1"
+                                       min="1" max="@Model.Stock" class="form-control" style="max-width: 6rem" />
+                                <button type="submit" class="btn btn-primary flex-grow-1">Dodaj do koszyka</button>
+                            </div>
+                        </form>
+                    }
+                    else
+                    {
+                        <p class="text-danger mb-0">Produkt chwilowo niedostępny.</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<a asp-action="Index" class="btn btn-link mt-3 px-0">&larr; Wróć do listy produktów</a>
