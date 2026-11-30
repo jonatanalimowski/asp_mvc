@@ -8,6 +8,14 @@
     <a asp-action="Create" class="btn btn-primary">+ Dodaj produkt</a>
 </div>
 
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Zamknij"></button>
+    </div>
+}
+
 @if (Model.Count == 0)
 {
     <div class="alert alert-info">Brak produktów w sklepie.</div>
@@ -25,7 +33,7 @@ else
                         <p class="card-text text-muted small flex-grow-1">@p.Description</p>
 
                         <div class="d-flex justify-content-between align-items-center">
-                            <span class="fs-5 fw-semibold">@p.Price.ToString("C")</span>
+                            <span class="fs-5 fw-semibold">@p.Price.ToString("0.00") zł</span>
                             @if (p.Stock > 0)
                             {
                                 <span class="small text-success">Dostępne: @p.Stock szt.</span>

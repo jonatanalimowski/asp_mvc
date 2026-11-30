@@ -1,4 +1,5 @@
-﻿using ASPMVC.Service;
+﻿using ASPMVC.Models;
+using ASPMVC.Service;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ASPMVC.Controllers
@@ -15,6 +16,26 @@ namespace ASPMVC.Controllers
         {
             var products = _repo.GetAll();
             return View(products);
+        }
+
+        [HttpGet]
+        public IActionResult Create()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Create(Product product)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(product);
+            }
+
+            _repo.Add(product);
+            TempData["Success"] = $"Dodano produkt „{product.Name}”.";
+            return RedirectToAction(nameof(Index));
         }
     }
 }

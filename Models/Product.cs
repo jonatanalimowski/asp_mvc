@@ -26,6 +26,7 @@ public class Product
     [Display(Name = "Kategoria")]
     public string Category { get; set; } = string.Empty;
 
+    [Required(ErrorMessage = "Podaj stan magazynowy.")]
     [Range(0, 10000, ErrorMessage = "Stan magazynowy musi być z przedziału {1}–{2}.")]
     [Display(Name = "Stan magazynowy")]
     public int Stock { get; set; }
